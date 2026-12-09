@@ -1,98 +1,61 @@
-﻿
-// int SumArray(int[] numbers)
-// {
-//     int sum = numbers[0];
+﻿using System;
 
-//     foreach (int number in numbers)
-//     {
-//         sum += number;
-//     }
+// --- ТВОИ МЕТОДЫ ИЗ ЗАКОММЕНТИРОВАННОГО КОДА ---
 
-//     return sum;
-// }
-// Console.WriteLine(SumArray(new int[] { 5, -5, 5 }));
-// int[] scores = { 60, 80, 40, 80, 90 };
-// int CountAtLeast(int[] numbers, int limit)
-// {
-//     int count = 0;
+// 1. Сумма (исправлено: sum = 0, а не sum = numbers[0])
+int SumArray(int[] numbers)
+{
+    int sum = 0;
+    foreach (int number in numbers)
+    {
+        sum += number;
+    }
+    return sum;
+}
 
-//     foreach (int number in numbers)
-//     {
-//         if (number >= limit)
-//         {
-//             count++;
-//         }
-//     }
+// 2. Подсчет 50+ (все правильно)
+int CountAtLeast(int[] numbers, int limit)
+{
+    int count = 0;
+    foreach (int number in numbers)
+    {
+        if (number >= limit)
+        {
+            count++;
+        }
+    }
+    return count;
+}
 
-//     return count;
-// }
-// Console.WriteLine(CountAtLeast(scores, 50));
+// 3. Максимум (все правильно)
+int FindMax(int[] numbers)
+{
+    int max = numbers[0];
+    for (int i = 1; i < numbers.Length; i++)
+    {
+        if (numbers[i] > max)
+        {
+            max = numbers[i];
+        }
+    }
+    return max;
+}
 
+// 4. Минимум (исправлено: min = numbers[0], а не 0)
+int FindMin(int[] numbers)
+{
+    int min = numbers[0];
+    for (int i = 1; i < numbers.Length; i++)
+    {
+        if (numbers[i] < min)
+        {
+            min = numbers[i];
+        }
+    }
+    return min;
+}
 
-// int CountAtLeast(int[] numbers, int limit)
-// {
-//     int count = 0;
-
-//     foreach (int number in numbers)
-//     {
-//         if (number >= limit)
-//         {
-//             count++;
-//         }
-//     }
-
-//     return count;
-// }
-// Console.WriteLine(CountAtLeast(new int[] { 40, 50, 80 }, 50));
-
-// int[] scores = { 60, 80, 40, 80, 90 };
-// int FindMax(int[] numbers)
-// {
-//     int max = numbers[0];
-
-//     for (int i = 1; i < numbers.Length; i++)
-//     {
-//         if (numbers[i] > max)
-//         {
-//             max = numbers[i];
-//         }
-//     }
-
-//     return max;
-// }
-// int FindMin(int[] numbers)
-// {
-//     int min = numbers[0];
-
-//     for (int i = 1; i < numbers.Length; i++)
-//     {
-//         if (numbers[i] < min)
-//         {
-//             min = numbers[i];
-//         }
-//     }
-
-//     return min;
-// }
-// Console.WriteLine($":максимальная {FindMax(scores)}");
-// Console.WriteLine($":максимальная {FindMin(scores)}");
-
-// int FindMin(int[] numbers) !!!!!!!!!!!!!!!!!!!!!!!!!!
-// {
-//     int min = numbers[0];
-//     for (int i = 1; i < numbers.Length; i++)
-//      {
-//          if (numbers[i] < min)
-//        {
-//             min = numbers[i];
-//          }
-//      }
-
-//     return min;
-// }
-// Console.WriteLine(FindMin(new int[] { 12, 4, 9 }, 4));
-
-int[] scores = { 60, 80, 40, 80, 90 };
+// 5. Поиск индекса (исправлено: сразу return i, чтобы найти первое совпадение)
 int FindIndex(int[] numbers, int target)
 {
     for (int i = 0; i < numbers.Length; i++)
@@ -102,8 +65,50 @@ int FindIndex(int[] numbers, int target)
             return i;
         }
     }
-
     return -1;
 }
-Console.WriteLine(FindIndex(scores, 80));
-Console.WriteLine(FindIndex(scores, 100));
+
+// Вариант 2 
+int CountValue(int[] numbers, int target)
+{
+    int count = 0;
+    foreach (int number in numbers)
+    {
+        if (number == target)
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
+//ШАГ 7 ОСНОВНАЯ ПРОГРАММА 
+
+int[] scores = new int[7];
+
+Console.WriteLine("Введите 7 результатов:");
+for (int i = 0; i < scores.Length; i++)
+{
+    Console.Write($"Результат {i + 1}: ");
+    scores[i] = Convert.ToInt32(Console.ReadLine());
+}
+
+Console.WriteLine("\n>>> Анализ результатов <<<");
+Console.WriteLine($"Сумма: {SumArray(scores)}");
+Console.WriteLine($"Минимум: {FindMin(scores)}");
+Console.WriteLine($"Максимум: {FindMax(scores)}");
+Console.WriteLine($"Результатов 50 и больше: {CountAtLeast(scores, 50)}");
+
+Console.Write("\nКакой результат найти: ");
+int target = Convert.ToInt32(Console.ReadLine());
+int index = FindIndex(scores, target);
+
+if (index == -1)
+{
+    Console.WriteLine("Результат не найден");
+}
+else
+{
+    Console.WriteLine($"Первый индекс: {index}");
+}
+Console.WriteLine($"\nКоличество вхождений числа {target}: {CountValue(scores, target)}");
